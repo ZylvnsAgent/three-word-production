@@ -32,6 +32,9 @@ def main():
     with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
     os.chmod(OUTPUT_PATH, 0o644)
+    # Read back so a silent write failure cannot pass unnoticed.
+    with open(OUTPUT_PATH, encoding="utf-8") as fh:
+        assert fh.read().rstrip("\n") == ENTRY
 
 
 if __name__ == "__main__":
