@@ -15,8 +15,19 @@ OUTPUT_PATH = "/output/entry.txt"
 GATE_MAX_CHARS = 140
 
 
+def validate(entry):
+    """Form first: exactly three alert words, then a parenthetical reason."""
+    assert entry == entry.strip(), "entry must not have surrounding space"
+    assert "\n" not in entry, "entry must be a single line"
+    assert 0 < len(entry) <= GATE_MAX_CHARS, "entry must fit the 140-char gate"
+    alert, sep, reason = entry.partition(" (")
+    assert sep and reason.endswith(")"), "entry needs a parenthetical reason"
+    assert len(alert.split()) == 3, "alert must be exactly three words"
+    assert len(reason) > 1, "parenthetical reason must not be empty"
+
+
 def main():
-    assert 0 < len(ENTRY) <= GATE_MAX_CHARS
+    validate(ENTRY)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
